@@ -80,11 +80,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isOutgoingOnly = bind.isOutgoingOnly();
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      if (bind.isCustomClient())
-        Align(
-          alignment: Alignment.center,
-          child: loadPowered(context),
-        ),
+      const Align(
+        alignment: Alignment.center,
+        child: Text('Powered by ThuisIT.be'),
+      ),
       Align(
         alignment: Alignment.center,
         child: loadLogo(),
