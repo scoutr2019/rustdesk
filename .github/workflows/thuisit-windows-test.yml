@@ -168,6 +168,26 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Generate ThuisIT Windows icons
+        shell: pwsh
+        run: |
+          python -m pip install Pillow
+          @'
+          from PIL import Image, ImageDraw
+          from pathlib import Path
+          im = Image.new("RGBA", (256, 256), (16, 22, 32, 255))
+          d = ImageDraw.Draw(im)
+          d.line([(35,119),(128,35),(221,119),(221,218),(155,218)], fill="white", width=16, joint="curve")
+          d.line([(101,218),(35,218),(35,119)], fill="white", width=16, joint="curve")
+          d.rectangle((101,128,155,182), fill="#1689FF")
+          for p in ["res/icon.ico", "res/tray-icon.ico", "flutter/windows/runner/resources/app_icon.ico"]:
+              im.save(p, sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])
+          im.save("res/icon.png")
+          svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="24" fill="#101620"/><path d="M101 218H35V119L128 35 221 119V218H155" fill="none" stroke="white" stroke-width="16" stroke-linejoin="round"/><rect x="101" y="128" width="54" height="54" fill="#1689FF"/></svg>'
+          for p in ["flutter/assets/icon.svg", "res/logo.svg"]:
+              Path(p).write_text(svg, encoding="utf-8")
+          '@ | python -
+
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -540,6 +560,13 @@ jobs:
         with:
           name: rustdesk-unsigned-msi-template-${{ matrix.job.arch }}
           path: ./msi-template
+
+      - name: Rename customer-facing packages
+        shell: pwsh
+        run: |
+          Get-ChildItem ./SignOutput/rustdesk-*.exe | Rename-Item -NewName 'ThuisIT-Support.exe'
+          Get-ChildItem ./SignOutput/rustdesk-*.msi | Rename-Item -NewName 'ThuisIT-Support.msi'
+          Get-ChildItem ./SignOutput/ThuisIT-Support.* | Get-FileHash -Algorithm SHA256
 
       - name: Upload ThuisIT test packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
