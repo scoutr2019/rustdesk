@@ -86,7 +86,17 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       ),
       Align(
         alignment: Alignment.center,
-        child: loadLogo(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.home_outlined, size: 38, color: Color(0xFF1689FF)),
+              Text('ThuisIT Support',
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -628,8 +638,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  Color.fromARGB(255, 0, 76, 158),
+                  Color.fromARGB(255, 0, 113, 207),
                 ],
               )),
               padding: EdgeInsets.all(20),
