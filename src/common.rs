@@ -2516,6 +2516,18 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // ThuisIT distribution defaults. Preserve upstream consent and signature checks.
+    *config::APP_NAME.write().unwrap() = "ThuisIT Support".to_owned();
+    {
+        let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+        defaults.insert("custom-rendezvous-server".to_owned(), "remote.thuisit.be".to_owned());
+        defaults.insert("relay-server".to_owned(), "remote.thuisit.be".to_owned());
+        defaults.insert("key".to_owned(), "6ENFK71bCtFH3jfTd9WVHzIk0iPrSOs9PEX02KyfEz4=".to_owned());
+    }
+    config::DEFAULT_LOCAL_SETTINGS.write().unwrap().insert(
+        "enable-check-update".to_owned(), "N".to_owned()
+    );
+
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
