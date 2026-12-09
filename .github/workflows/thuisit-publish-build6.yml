@@ -1,0 +1,44 @@
+name: Publish ThuisIT Support build 6 preview
+on:
+  push:
+    branches: [thuisit-release-build6]
+    paths: ['.github/workflows/thuisit-publish-build6.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify and publish tested MSI
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=thuisit-support-build6-preview
+          run=48370332521
+          sha=2cedce195ea56b3e4ba9866458b0d289e5fdcee4
+          gh api "repos/$GH_REPO/actions/runs/$run" --jq '.conclusion + " " + .head_sha' | grep -Fx "success $sha"
+          gh run download "$run" -n ThuisIT-Support-x86_64-test -D packages
+          test -s packages/ThuisIT-Support.msi
+          mkdir release
+          cp packages/ThuisIT-Support.msi release/
+          (cd release && sha256sum ThuisIT-Support.msi > SHA256SUMS.txt)
+          cat > notes.md <<'EOF'
+          Eerste openbare testversie van ThuisIT Support voor Windows x64, gebaseerd op RustDesk.
+          
+          Download uitsluitend het MSI-installatiepakket. De EXE-installer uit build 6 wordt niet aangeboden wegens een bekende installatiefout. Installeer op een schone pc of verwijder eerst een eerdere EXE-installatie.
+          
+          De MSI is op een testcomputer geïnstalleerd en de client meldde Gereed. Externe besturing op een tweede computer is nog niet bevestigd. Het pakket is niet digitaal ondertekend; Windows kan een waarschuwing tonen.
+          
+          Geef uitsluitend toegang tijdens een afgesproken supportsessie. Controleer de SHA256-hash met SHA256SUMS.txt.
+          
+          Broncode en licentie (AGPL-3.0): de broncode bij deze tag is de exacte bron van build 6, inclusief verwijzingen naar de gebruikte submodules. Zie ook https://github.com/scoutr2019/rustdesk/tree/2cedce195ea56b3e4ba9866458b0d289e5fdcee4 en de oorspronkelijke RustDesk-licentie.
+          
+          Ondersteuning: https://thuisit.be/
+          EOF
+          gh release create "$tag" release/ThuisIT-Support.msi release/SHA256SUMS.txt --target "$sha" --prerelease --title "ThuisIT Support - Windows build 6 (preview)" --notes-file notes.md
+          gh release view "$tag" --json url,isPrerelease,assets --jq '{url,isPrerelease,assets:[.assets[]|{name,size}]}'
