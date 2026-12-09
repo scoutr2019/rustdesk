@@ -2517,7 +2517,8 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 
 pub fn load_custom_client() {
     // ThuisIT distribution defaults. Preserve upstream consent and signature checks.
-    *config::APP_NAME.write().unwrap() = "ThuisIT Support".to_owned();
+    // The privileged installer only permits ASCII letters, digits, hyphens and underscores.
+    *config::APP_NAME.write().unwrap() = "ThuisIT-Support".to_owned();
     {
         let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
         defaults.insert("custom-rendezvous-server".to_owned(), "remote.thuisit.be".to_owned());

@@ -507,8 +507,13 @@ jobs:
         # is x64 / ARM64; the produced Package.msi is globbed since its bin/<platform>/ dir varies.
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
+          Copy-Item -Recurse ./rustdesk ./thuisit-msi-dist
+          Rename-Item ./thuisit-msi-dist/rustdesk.exe -NewName 'ThuisIT-Support.exe'
           pushd ./res/msi
-          python preprocess.py --arp -d ../../rustdesk
+          python preprocess.py --arp -d ../../thuisit-msi-dist --app-name ThuisIT-Support
+          if ($LASTEXITCODE -ne 0) { throw 'ThuisIT MSI preprocessing failed' }
+          git checkout -- Package/License.rtf
+          if ($LASTEXITCODE -ne 0) { throw 'Could not restore upstream license' }
           nuget restore msi.sln
           $msiPlatform = if ('${{ matrix.job.arch }}' -eq 'aarch64') { 'ARM64' } else { 'x64' }
           msbuild msi.sln -p:Configuration=Release -p:Platform=$msiPlatform /p:TargetVersion=Windows10
