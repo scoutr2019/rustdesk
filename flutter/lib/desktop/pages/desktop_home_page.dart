@@ -80,18 +80,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isOutgoingOnly = bind.isOutgoingOnly();
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      const Align(
-        alignment: Alignment.center,
-        child: Text('Powered by ThuisIT.be'),
-      ),
       Align(
         alignment: Alignment.center,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: 6),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.home_outlined, size: 38, color: Color(0xFF1689FF)),
+              Icon(Icons.home_outlined, size: 30, color: Color(0xFF1689FF)),
               Text('ThuisIT Support',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             ],
@@ -101,6 +97,23 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (!isOutgoingOnly)
+        TextButton.icon(
+          icon: const Icon(Icons.help_outline, size: 16),
+          label: const Text('Hulp ontvangen'),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: const Text('Hulp van ThuisIT'),
+              content: SingleChildScrollView(
+                child: Text(isWindows
+                    ? '1. Installeer ThuisIT Support indien nodig. Bevestig de Windows-vraag alleen als u deze installatie zelf hebt gestart.\n\n2. Geef uw ID aan uw vertrouwde ThuisIT-technieker.\n\n3. Controleer de verwachte hulpaanvraag en klik op Accepteren. Laat toetsenbord/muis aan voor bediening.\n\n4. U kunt de sessie op elk moment verbreken.'
+                    : 'Geef uw ID aan uw vertrouwde ThuisIT-technieker. Sta de vereiste systeemmachtigingen toe via de getoonde instellingen. Accepteer alleen een verwachte verbinding. U kunt de sessie altijd verbreken.'),
+              ),
+              actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Begrepen'))],
+            ),
+          ),
+        ),
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
@@ -118,6 +131,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             return const Offstage();
           }
         },
+      ),
+      const Padding(
+        padding: EdgeInsets.symmetric(vertical: 6),
+        child: Text('Powered by ThuisIT.be', style: TextStyle(fontSize: 11)),
       ),
     ];
     if (isIncomingOnly) {
@@ -144,14 +161,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           children: [
             Column(
               children: [
-                SingleChildScrollView(
-                  controller: _leftPaneScrollController,
-                  child: Column(
-                    key: _childKey,
-                    children: children,
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: SingleChildScrollView(
+                    controller: _leftPaneScrollController,
+                    child: Column(
+                      key: _childKey,
+                      children: children,
+                    ),
                   ),
                 ),
-                Expanded(child: Container())
               ],
             ),
             if (isOutgoingOnly)
@@ -603,7 +622,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   Widget buildInstallCard(String title, String content, String btnText,
       GestureTapCallback onPressed,
-      {double marginTop = 20.0,
+      {double marginTop = 8.0,
       String? help,
       String? link,
       bool? closeButton,
@@ -642,7 +661,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   Color.fromARGB(255, 0, 113, 207),
                 ],
               )),
-              padding: EdgeInsets.all(20),
+              padding: EdgeInsets.all(12),
               child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -663,11 +682,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           Text(
                             translate(content),
                             style: TextStyle(
-                                height: 1.5,
+                                height: 1.25,
                                 color: Colors.white,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 13),
-                          ).marginOnly(bottom: 20)
+                          ).marginOnly(bottom: 10)
                       ] +
                       (btnText.isNotEmpty
                           ? <Widget>[
@@ -681,8 +700,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                       text: translate(btnText),
                                       textColor: Colors.white,
                                       borderColor: Colors.white,
-                                      textSize: 20,
-                                      radius: 10,
+                                      textSize: 16,
+                                      radius: 8,
                                       onTap: onPressed,
                                     )
                                   ])

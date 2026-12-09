@@ -2641,7 +2641,7 @@ class _AboutState extends State<_About> {
       final scrollController = ScrollController();
       return SingleChildScrollView(
         controller: scrollController,
-        child: _Card(title: translate('About RustDesk'), children: [
+        child: _Card(title: 'Over ThuisIT Support', children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -2666,17 +2666,21 @@ class _AboutState extends State<_About> {
                     launchUrlString('https://rustdesk.com/privacy.html');
                   },
                   child: Text(
-                    translate('Privacy Statement'),
+                    'Privacyverklaring RustDesk (upstream)',
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com');
+                    launchUrlString('https://thuisit.be');
                   },
                   child: Text(
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
+              InkWell(
+                onTap: () => launchUrlString('https://github.com/scoutr2019/rustdesk/tree/thuisit-support'),
+                child: const Text('Broncode en licentie (RustDesk / ThuisIT)', style: linkStyle),
+              ),
               Container(
                 decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
                 padding:
@@ -2693,7 +2697,7 @@ class _AboutState extends State<_About> {
                             style: const TextStyle(color: Colors.white),
                           ),
                           Text(
-                            translate('Slogan_tip'),
+                            'Powered by ThuisIT.be — gebaseerd op RustDesk',
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white),

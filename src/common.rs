@@ -2524,6 +2524,9 @@ pub fn load_custom_client() {
         defaults.insert("relay-server".to_owned(), "remote.thuisit.be".to_owned());
         defaults.insert("key".to_owned(), "6ENFK71bCtFH3jfTd9WVHzIk0iPrSOs9PEX02KyfEz4=".to_owned());
     }
+    config::HARD_SETTINGS.write().unwrap().insert(
+        "disable-account".to_owned(), "Y".to_owned()
+    );
     config::DEFAULT_LOCAL_SETTINGS.write().unwrap().insert(
         "enable-check-update".to_owned(), "N".to_owned()
     );

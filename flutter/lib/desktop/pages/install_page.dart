@@ -165,6 +165,10 @@ class _InstallPageBodyState extends State<_InstallPageBody>
             children: [
               Text(translate('Installation'),
                   style: Theme.of(context).textTheme.headlineMedium),
+              const Padding(
+                padding: EdgeInsets.only(top: 12),
+                child: Text('1. Klik op Accepteren en installeren.\n2. Windows kan om toestemming vragen: klik op Ja als u deze installatie zelf hebt gestart. Een beheerder kan nodig zijn.\n3. Open ThuisIT Support, geef uw ID door en accepteer de verwachte hulpaanvraag. Laat toetsenbord/muis ingeschakeld.'),
+              ),
               Table(
                 columnWidths: const {
                   0: IntrinsicColumnWidth(),

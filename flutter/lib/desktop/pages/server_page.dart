@@ -743,7 +743,7 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
                             client.keyboard = enabled;
                           });
                         },
-                        translate('Enable keyboard/mouse'),
+                        'Toetsenbord/muis: laat aan voor bediening door ThuisIT',
                         canModify: canModifyPermission,
                       ),
                       buildPermissionIcon(
@@ -1097,6 +1097,11 @@ class _CmControlPanel extends StatelessWidget {
               textColor: Colors.white,
               tooltip: 'accept_and_elevate_btn_tooltip'),
         ),
+        if (showAccept && client.type_() == ClientType.remote)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 4),
+            child: Text('Verwacht u hulp? Controleer de aanvraag en accepteer. Laat toetsenbord/muis aan.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+          ),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

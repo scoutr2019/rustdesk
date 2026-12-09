@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [thuisit-support]
+concurrency:
+  group: thuisit-windows-test-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
@@ -115,7 +118,7 @@ jobs:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/bridge.yml
     with:
-      use-cache: ${{ !true }}
+      use-cache: ${{ true }}
 
   build-RustDeskTempTopMostWindow:
     needs: [validate-update-metadata-keys]
